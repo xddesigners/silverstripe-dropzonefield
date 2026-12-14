@@ -16,7 +16,7 @@ jobs:
           - { cms: 5, php: '8.3', framework: '^5', assetadmin: '^2', sqlite: '^3', phpunit: '^9.6' }
           - { cms: 6, php: '8.4', framework: '^6', assetadmin: '^3', sqlite: '^4', phpunit: '^11.3' }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: module
       - uses: shivammathur/setup-php@v2
@@ -52,7 +52,7 @@ jobs:
     name: Client build is up to date
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 20
