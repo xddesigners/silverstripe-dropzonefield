@@ -35,8 +35,9 @@ jobs:
           composer config allow-plugins.composer/installers true
           composer config allow-plugins.silverstripe/vendor-plugin true
           composer config allow-plugins.silverstripe/recipe-plugin true
-          # CMS 4 needs composer/installers 1.x, which Composer blocks for an advisory unrelated to this test run.
-          composer config --json audit.ignore '["PKSA-34nn-8jjm-w4x3"]'
+          # CMS 4 and 5 only get security fixes, and Composer blocks releases with known advisories by default
+          # (framework, composer/installers 1.x). This throwaway project only tests compatibility, so allow them.
+          composer config audit.block-insecure false
           composer config repositories.module '{"type": "path", "url": "../module", "options": {"symlink": true}}'
           composer require --no-interaction --no-progress \
             "silverstripe/framework:${{ matrix.framework }}" \
