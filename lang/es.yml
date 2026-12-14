@@ -1,0 +1,15 @@
+es:
+  XD\DropzoneField\Forms\DropzoneField:
+    CancelUpload: 'Cancelar subida'
+    CancelUploadConfirmation: '¿Seguro que desea cancelar esta subida?'
+    DZMessage: 'Arrastre aquí los archivos para subirlos'
+    FallbackMessage: 'Su navegador no admite subir archivos arrastrándolos.'
+    FallbackText: 'Utilice el formulario de abajo para subir sus archivos.'
+    FileTooBig: 'El archivo es demasiado grande ({{filesize}} MiB). Tamaño máximo: {{maxFilesize}} MiB.'
+    InvalidFileType: 'No se pueden subir archivos de este tipo.'
+    LoginRequired: 'Inicie sesión para subir archivos.'
+    MaxFilesExceeded: 'No puede subir más archivos.'
+    RemoveFile: 'Eliminar archivo'
+    ResponseError: 'Error al subir el archivo (error {{statusCode}}).'
+    TooManyUploads: 'Demasiadas subidas, inténtelo de nuevo en unos minutos.'
+    UploadCanceled: 'Subida cancelada.'

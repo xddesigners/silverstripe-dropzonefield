@@ -1,5 +1,5 @@
-@import "~dropzone/dist/basic.css";
-@import "~dropzone/dist/dropzone.css";
+@use "dropzone/dist/basic";
+@use "dropzone/dist/dropzone";
 
 .dropzone-field {
   .dropzone {
@@ -8,22 +8,26 @@
     border-style: dashed;
     border-radius: 10px;
 
-    .dz-preview .dz-image{
+    .dz-preview .dz-image {
       border-radius: 0;
-      img{
+
+      img {
         margin: 0 auto;
       }
     }
+  }
 
+  .dropzone-items {
+    display: none;
   }
 
   &--supported {
     .dropzone {
       display: block;
-      + input {
-        display: none;
-      }
+    }
+
+    input[type="file"] {
+      display: none;
     }
   }
-
 }

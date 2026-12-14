@@ -1,4 +1,15 @@
 nl:
   XD\DropzoneField\Forms\DropzoneField:
+    CancelUpload: 'Upload annuleren'
+    CancelUploadConfirmation: 'Weet je zeker dat je deze upload wilt annuleren?'
     DZMessage: 'Sleep bestand(en) om te uploaden'
+    FallbackMessage: 'Je browser ondersteunt geen bestanden slepen.'
+    FallbackText: 'Gebruik het formulier hieronder om je bestanden te uploaden.'
+    FileTooBig: 'Bestand is te groot ({{filesize}} MiB). Maximale grootte: {{maxFilesize}} MiB.'
+    InvalidFileType: 'Dit type bestand kun je niet uploaden.'
+    LoginRequired: 'Log in om bestanden te uploaden.'
+    MaxFilesExceeded: 'Je kunt geen bestanden meer uploaden.'
     RemoveFile: 'Verwijder bestand'
+    ResponseError: 'Uploaden mislukt (fout {{statusCode}}).'
+    TooManyUploads: 'Te veel uploads, probeer het over een paar minuten opnieuw.'
+    UploadCanceled: 'Upload geannuleerd.'

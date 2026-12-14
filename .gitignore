@@ -8,3 +8,5 @@ Desktop.ini
 .sass-cache
 /**/*.js.map
 /**/*.css.map
+/vendor
+/composer.lock

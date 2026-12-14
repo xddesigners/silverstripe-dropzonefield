@@ -1,0 +1,15 @@
+de:
+  XD\DropzoneField\Forms\DropzoneField:
+    CancelUpload: 'Hochladen abbrechen'
+    CancelUploadConfirmation: 'Möchten Sie das Hochladen wirklich abbrechen?'
+    DZMessage: 'Dateien zum Hochladen hierher ziehen'
+    FallbackMessage: 'Ihr Browser unterstützt kein Hochladen per Drag & Drop.'
+    FallbackText: 'Bitte verwenden Sie das Formular unten, um Ihre Dateien hochzuladen.'
+    FileTooBig: 'Die Datei ist zu groß ({{filesize}} MiB). Maximale Dateigröße: {{maxFilesize}} MiB.'
+    InvalidFileType: 'Dateien dieses Typs können nicht hochgeladen werden.'
+    LoginRequired: 'Bitte melden Sie sich an, um Dateien hochzuladen.'
+    MaxFilesExceeded: 'Sie können keine weiteren Dateien hochladen.'
+    RemoveFile: 'Datei entfernen'
+    ResponseError: 'Hochladen fehlgeschlagen (Fehler {{statusCode}}).'
+    TooManyUploads: 'Zu viele Uploads, bitte versuchen Sie es in einigen Minuten erneut.'
+    UploadCanceled: 'Hochladen abgebrochen.'

@@ -1,3 +1,15 @@
 en:
   XD\DropzoneField\Forms\DropzoneField:
+    CancelUpload: 'Cancel upload'
+    CancelUploadConfirmation: 'Are you sure you want to cancel this upload?'
     DZMessage: 'Drop files here to upload'
+    FallbackMessage: 'Your browser does not support drag and drop file uploads.'
+    FallbackText: 'Please use the fallback form below to upload your files.'
+    FileTooBig: 'File is too big ({{filesize}} MiB). Max file size: {{maxFilesize}} MiB.'
+    InvalidFileType: 'You can not upload files of this type.'
+    LoginRequired: 'Please log in to upload files.'
+    MaxFilesExceeded: 'You can not upload any more files.'
+    RemoveFile: 'Remove file'
+    ResponseError: 'Upload failed (error {{statusCode}}).'
+    TooManyUploads: 'Too many uploads, please try again in a few minutes.'
+    UploadCanceled: 'Upload canceled.'

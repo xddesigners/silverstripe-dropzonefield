@@ -1,0 +1,15 @@
+fr:
+  XD\DropzoneField\Forms\DropzoneField:
+    CancelUpload: "Annuler l'envoi"
+    CancelUploadConfirmation: 'Voulez-vous vraiment annuler cet envoi ?'
+    DZMessage: 'Déposez vos fichiers ici pour les envoyer'
+    FallbackMessage: 'Votre navigateur ne prend pas en charge le glisser-déposer de fichiers.'
+    FallbackText: 'Veuillez utiliser le formulaire ci-dessous pour envoyer vos fichiers.'
+    FileTooBig: 'Le fichier est trop volumineux ({{filesize}} Mio). Taille maximale : {{maxFilesize}} Mio.'
+    InvalidFileType: 'Vous ne pouvez pas envoyer de fichiers de ce type.'
+    LoginRequired: 'Veuillez vous connecter pour envoyer des fichiers.'
+    MaxFilesExceeded: 'Vous ne pouvez plus envoyer de fichiers.'
+    RemoveFile: 'Supprimer le fichier'
+    ResponseError: "L'envoi a échoué (erreur {{statusCode}})."
+    TooManyUploads: 'Trop d''envois, veuillez réessayer dans quelques minutes.'
+    UploadCanceled: 'Envoi annulé.'

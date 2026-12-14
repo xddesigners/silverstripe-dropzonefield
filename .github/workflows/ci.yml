@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    name: PHPUnit (CMS ${{ matrix.cms }}, PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { cms: 4, php: '8.1', framework: '^4.13', assetadmin: '^1', sqlite: '^2', phpunit: '^9.6' }
+          - { cms: 5, php: '8.3', framework: '^5', assetadmin: '^2', sqlite: '^3', phpunit: '^9.6' }
+          - { cms: 6, php: '8.4', framework: '^6', assetadmin: '^3', sqlite: '^4', phpunit: '^11.3' }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: sqlite3, pdo_sqlite, gd, intl
+          coverage: none
+      - name: Create test project
+        run: |
+          mkdir -p project/app/_config
+          cd project
+          printf 'SS_ENVIRONMENT_TYPE="dev"\nSS_DATABASE_CLASS="SQLite3Database"\nSS_DATABASE_NAME="ci"\nSS_SQLITE_DATABASE_PATH=":memory:"\n' > .env
+          printf -- '---\nName: ci\n---\nSilverStripe\\Core\\Manifest\\ModuleManifest:\n  project: app\n' > app/_config/app.yml
+          composer init --no-interaction --name=xd/dropzonefield-ci --stability=dev
+          composer config prefer-stable true
+          composer config allow-plugins.composer/installers true
+          composer config allow-plugins.silverstripe/vendor-plugin true
+          composer config allow-plugins.silverstripe/recipe-plugin true
+          # CMS 4 needs composer/installers 1.x, which Composer blocks for an advisory unrelated to this test run.
+          composer config --json audit.ignore '["PKSA-34nn-8jjm-w4x3"]'
+          composer config repositories.module '{"type": "path", "url": "../module", "options": {"symlink": true}}'
+          composer require --no-interaction --no-progress \
+            "silverstripe/framework:${{ matrix.framework }}" \
+            "silverstripe/asset-admin:${{ matrix.assetadmin }}" \
+            "silverstripe/sqlite3:${{ matrix.sqlite }}" \
+            "phpunit/phpunit:${{ matrix.phpunit }}" \
+            "xddesigners/silverstripe-dropzonefield:*@dev"
+      - name: Run tests
+        working-directory: project
+        run: vendor/bin/phpunit --bootstrap vendor/silverstripe/framework/tests/bootstrap.php vendor/xddesigners/silverstripe-dropzonefield/tests
+
+  assets:
+    name: Client build is up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: git diff --exit-code client/dist

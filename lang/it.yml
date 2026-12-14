@@ -1,0 +1,15 @@
+it:
+  XD\DropzoneField\Forms\DropzoneField:
+    CancelUpload: 'Annulla caricamento'
+    CancelUploadConfirmation: 'Annullare davvero questo caricamento?'
+    DZMessage: 'Trascina qui i file da caricare'
+    FallbackMessage: 'Il browser non supporta il caricamento dei file tramite trascinamento.'
+    FallbackText: 'Utilizzare il modulo sottostante per caricare i file.'
+    FileTooBig: 'Il file è troppo grande ({{filesize}} MiB). Dimensione massima: {{maxFilesize}} MiB.'
+    InvalidFileType: 'Non è possibile caricare file di questo tipo.'
+    LoginRequired: 'Accedere per caricare i file.'
+    MaxFilesExceeded: 'Non è possibile caricare altri file.'
+    RemoveFile: 'Rimuovi file'
+    ResponseError: 'Caricamento non riuscito (errore {{statusCode}}).'
+    TooManyUploads: 'Troppi caricamenti, riprovare tra qualche minuto.'
+    UploadCanceled: 'Caricamento annullato.'
